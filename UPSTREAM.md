@@ -1,7 +1,7 @@
 # Upstream — the full ledger
 
 Every contribution I've made to code I don't own: merged, open, declined, and under embargo. Statuses are
-current as of **2026-11-12** and each one links to the thread, so anything here can be checked rather than
+current as of **2026-11-29** and each one links to the thread, so anything here can be checked rather than
 taken on my word.
 
 Eleven problem domains — HTTP framing, DNS zone files, DICOM medical imaging, medical NLP, RSS parsing,
@@ -10,11 +10,11 @@ IDE — across **Python, Rust, Go, TypeScript and Solidity**.
 
 ---
 
-## Merged — 26 pull requests, 11 organisations
+## Merged — 28 pull requests, 12 organisations
 
 | Project | Domain | Lang | What |
 |---|---|---|---|
-| [openmed](https://github.com/maziyarpanahi/openmed) ×10 | medical NLP | Python | Release provenance end to end: a run-ledger binding every artifact to the gate decision that cleared it, the rollback decision that consumes it, Sigstore release signing, a catalog-coherence CI gate, a model-registry rekey, a multimodal preflight pair, and a decoded-memory planner for multimodal batches. Shipped as the headline feature of **OpenMed 2.1.0**, whose release notes thank me by name. |
+| [openmed](https://github.com/maziyarpanahi/openmed) ×11 | medical NLP | Python | Release provenance end to end: a run-ledger binding every artifact to the gate decision that cleared it, the rollback decision that consumes it, Sigstore release signing, a catalog-coherence CI gate, a model-registry rekey, a multimodal preflight pair, and a decoded-memory planner for multimodal batches. Shipped as the headline feature of **OpenMed 2.1.0**, whose release notes thank me by name. Later, a release-build check that the built wheel and sdist carry the same Python and PEP 639 license metadata as `pyproject.toml` → [#5519](https://github.com/maziyarpanahi/openmed/pull/5519). |
 | [huggingface.js](https://github.com/huggingface/huggingface.js) ×2 | ML tooling | TypeScript | `language()` used `code in TABLE`, and `in` walks the prototype chain — so `language("toString")` returned a *function* out of a signature typed `Language \| null`. Separately, a completed SHA-256 hash left its abort listener attached, so a later abort killed a worker already returned to the pool. |
 | [sigstore-python](https://github.com/sigstore/sigstore-python) | supply-chain signing | Python | `Statement(contents=…)` swallowed the pydantic `ValidationError`, so three different failures all surfaced as one bare `malformed in-toto statement` with no `__cause__`. |
 | [syft](https://github.com/anchore/syft) ×2 | SBOM formats | Go | A *valid* SPDX 2.3 document crashed both syft and grype, Anchore's vulnerability scanner. When the package the document describes is a file with no supplier (an optional field), `fileSource` dereferenced the nil supplier that `containerSource`, right above it, already checked. The same fix drops JSON `null` list entries that panicked elsewhere in the same decoder. The first crash came from a native Go fuzz target on `format.Decode`, about five minutes in, answering a 2022 maintainer request for fuzzing ([grype#981](https://github.com/anchore/grype/issues/981)). A round-trip target then caught syft writing SPDX it couldn't read back: with no source name, the root package got an empty `PackageName`, which SPDX requires, and tag-value output dropped the line entirely. |
@@ -25,6 +25,7 @@ IDE — across **Python, Rust, Go, TypeScript and Solidity**.
 | [zebra](https://github.com/ZcashFoundation/zebra) ×2 | Zcash consensus node | Rust | Two peer-facing resource bounds in the node's network path. A transaction `getdata` request looked every requested ID up in the mempool before any limit applied, so one peer could force oversized work; the fix caps the ID set to the protocol's 25,000-item `inv` constant before the lookup → [#11722](https://github.com/ZcashFoundation/zebra/pull/11722), closing [#10566](https://github.com/ZcashFoundation/zebra/issues/10566). Earlier, `zcash_deserialize_bytes_external_count` trusted a peer-supplied length arriving off the wire before any byte is read; the buffer now grows with delivered bytes (`take` + `read_to_end` under `MAX_INITIAL_ALLOCATION`) instead of trusting the claim, failing closed on a short reader → [#11420](https://github.com/ZcashFoundation/zebra/pull/11420). |
 | [attohttpc](https://github.com/sbstp/attohttpc) | HTTP client | Rust | `BodyReader::new` ignored both status and method, so HEAD responses with `Content-Length` — nearly all of them — plus every 204 and 304 hung until the timeout. 3.0s → 2ms after the fix → [#202](https://github.com/sbstp/attohttpc/pull/202), closing [issue #201](https://github.com/sbstp/attohttpc/issues/201). |
 | [pydicom](https://github.com/pydicom/pydicom) | medical imaging | Python | Encapsulated Pixel Data with fewer frames than `NumberOfFrames` raised a bare `StopIteration` — which inside `map()` **silently truncates**, dropping the malformed scan *and every good one after it*. They already warned on excess frames; missing frames were never handled. Now a `ValueError` naming both counts → [#2372](https://github.com/pydicom/pydicom/pull/2372), closing [issue #2371](https://github.com/pydicom/pydicom/issues/2371). |
+| [SkillSpector](https://github.com/NVIDIA/SkillSpector) | agent-skill security scanner (NVIDIA) | Python | Scanning my own plugin produced 144 "unpinned dependency" findings that were really the version ranges npm records *inside* `package-lock.json` for transitive packages. The fix scopes that rule to the manifest; lockfiles still feed the resolved-version vulnerability checks → [#1105](https://github.com/NVIDIA/SkillSpector/pull/1105), closing [issue #1104](https://github.com/NVIDIA/SkillSpector/issues/1104). |
 
 ## Credited in the maintainer's own fix
 

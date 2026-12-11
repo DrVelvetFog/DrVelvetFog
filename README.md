@@ -10,8 +10,8 @@ infrastructure. Solo, end to end.
 - **A fix approved into CPython.** `http.client` hung forever reading a 204 or 304 response that carried
   `Transfer-Encoding: chunked` — no timeout, no error, just a stall. Found it, reported it, fixed it in 20
   lines → [python/cpython#157952](https://github.com/python/cpython/pull/157952) *(approved, awaiting a core dev)*
-- **28 pull requests merged into repos I don't own, across 12 organisations** — sigstore, Hugging Face,
-  Anchore, the Zcash Foundation, the x402 standard (Linux Foundation), OpenMed, Nodle, Tessera, probityai, attohttpc, pydicom, NVIDIA. Someone else's maintainer decided
+- **29 pull requests merged into repos I don't own, across 13 organisations** — sigstore, Hugging Face,
+  Anchore, the Zcash Foundation, the x402 standard (Linux Foundation), OpenMed, Nodle, Tessera, probityai, attohttpc, pydicom, NVIDIA, Foliant. Someone else's maintainer decided
   each one was worth carrying, which is the only review that counts. → [the full ledger](UPSTREAM.md)
 - **[Source Review Coverage](https://github.com/marketplace/actions/source-review-coverage) on the GitHub
   Marketplace.** One line of CI that makes "two people approved this" something a stranger can recompute
@@ -43,7 +43,8 @@ Corpus Hub (~17k★) as a worked reference for coding agents · three agent-acco
 [rv](https://github.com/DrVelvetFog/reversible) · [ev](https://github.com/DrVelvetFog/evidence-tier) ·
 [xv](https://github.com/DrVelvetFog/verified-examples) · and text adopted verbatim into a published
 [IETF Internet-Draft](https://datatracker.ietf.org/doc/draft-morrison-consent-settlement/), credited under
-my legal name, Antoni Jagodka.
+my legal name, Antoni Jagodka · and the multi-ledger section of an agent spending-policy spec, now
+[proposed to the x402 standard](https://github.com/x402-foundation/x402/pull/4681).
 
 **→ [The long version, with the full engineering record](PORTFOLIO.md)**
 

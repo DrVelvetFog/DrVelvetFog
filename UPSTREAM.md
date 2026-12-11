@@ -10,7 +10,7 @@ IDE — across **Python, Rust, Go, TypeScript and Solidity**.
 
 ---
 
-## Merged — 28 pull requests, 12 organisations
+## Merged — 29 pull requests, 13 organisations
 
 | Project | Domain | Lang | What |
 |---|---|---|---|
@@ -26,6 +26,7 @@ IDE — across **Python, Rust, Go, TypeScript and Solidity**.
 | [attohttpc](https://github.com/sbstp/attohttpc) | HTTP client | Rust | `BodyReader::new` ignored both status and method, so HEAD responses with `Content-Length` — nearly all of them — plus every 204 and 304 hung until the timeout. 3.0s → 2ms after the fix → [#202](https://github.com/sbstp/attohttpc/pull/202), closing [issue #201](https://github.com/sbstp/attohttpc/issues/201). |
 | [pydicom](https://github.com/pydicom/pydicom) | medical imaging | Python | Encapsulated Pixel Data with fewer frames than `NumberOfFrames` raised a bare `StopIteration` — which inside `map()` **silently truncates**, dropping the malformed scan *and every good one after it*. They already warned on excess frames; missing frames were never handled. Now a `ValueError` naming both counts → [#2372](https://github.com/pydicom/pydicom/pull/2372), closing [issue #2371](https://github.com/pydicom/pydicom/issues/2371). |
 | [SkillSpector](https://github.com/NVIDIA/SkillSpector) | agent-skill security scanner (NVIDIA) | Python | Scanning my own plugin produced 144 "unpinned dependency" findings that were really the version ranges npm records *inside* `package-lock.json` for transitive packages. The fix scopes that rule to the manifest; lockfiles still feed the resolved-version vulnerability checks → [#1105](https://github.com/NVIDIA/SkillSpector/pull/1105), closing [issue #1104](https://github.com/NVIDIA/SkillSpector/issues/1104). |
+| [Foliant](https://github.com/gazoy/foliant) | agent spending policy | Markdown / JSON | Wrote §7.4 of its spending-policy specification, *one account across several ledgers*: three ways to bound one account that spends on several chains, four rules for lagging copies of its budget, the limit on what can still slip through, and three conformance vectors, two of them from bugs my own fuzzing found. The section is part of the extension now proposed to the x402 standard → [#1](https://github.com/gazoy/foliant/pull/1) · [x402#4681](https://github.com/x402-foundation/x402/pull/4681) *(open)* |
 
 ## Credited in the maintainer's own fix
 

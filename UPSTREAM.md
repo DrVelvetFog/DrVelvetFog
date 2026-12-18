@@ -1,7 +1,7 @@
 # Upstream — the full ledger
 
 Every contribution I've made to code I don't own: merged, open, declined, and under embargo. Statuses are
-current as of **2026-12-17** and each one links to the thread, so anything here can be checked rather than
+current as of **2026-12-18** and each one links to the thread, so anything here can be checked rather than
 taken on my word.
 
 Eleven problem domains — HTTP framing, DNS zone files, DICOM medical imaging, medical NLP, RSS parsing,
@@ -10,7 +10,7 @@ IDE — across **Python, Rust, Go, TypeScript and Solidity**.
 
 ---
 
-## Merged — 31 pull requests, 14 organisations
+## Merged — 32 pull requests, 15 organisations
 
 | Project | Domain | Lang | What |
 |---|---|---|---|
@@ -28,6 +28,7 @@ IDE — across **Python, Rust, Go, TypeScript and Solidity**.
 | [SkillSpector](https://github.com/NVIDIA/SkillSpector) | agent-skill security scanner (NVIDIA) | Python | Scanning my own plugin produced 144 "unpinned dependency" findings that were really the version ranges npm records *inside* `package-lock.json` for transitive packages. The fix scopes that rule to the manifest; lockfiles still feed the resolved-version vulnerability checks → [#1105](https://github.com/NVIDIA/SkillSpector/pull/1105), closing [issue #1104](https://github.com/NVIDIA/SkillSpector/issues/1104). |
 | [Foliant](https://github.com/gazoy/foliant) | agent spending policy | Markdown / JSON | Wrote §7.4 of its spending-policy specification, *one account across several ledgers*: three ways to bound one account that spends on several chains, four rules for lagging copies of its budget, the limit on what can still slip through, and three conformance vectors, two of them from bugs my own fuzzing found. The section is part of the extension now proposed to the x402 standard → [#1](https://github.com/gazoy/foliant/pull/1) · [x402#4681](https://github.com/x402-foundation/x402/pull/4681) *(open)* |
 | [go-vex](https://github.com/openvex/go-vex) | vulnerability exchange (VEX) | Go | The library had no fuzz tests. Added four native Go fuzz targets — the parser, format detection across the current, v0.0.1 and CSAF formats, the validator, and CSAF decoding — plus a CI job that runs them on every pull request → [#288](https://github.com/openvex/go-vex/pull/288). The round-trip check failed straight away on the existing testdata: a document with no timestamp was written as `"timestamp": ""`, which `Parse` then rejected. The maintainer fixed that in [#292](https://github.com/openvex/go-vex/pull/292). |
+| [actix-web](https://github.com/actix/actix-web) | HTTP framework | Rust | The cargo-fuzz harness that found the advisory below, merged upstream: request, response and WebSocket codec targets. The response target follows the client's head-then-payload codec handoff, so a crash means the decoder broke a promise, not that the harness misused it → [#4403](https://github.com/actix/actix-web/pull/4403). |
 
 ## Credited in the maintainer's own fix
 
@@ -55,7 +56,6 @@ the start of the next response. Reported privately with a repro and a patch; Rob
 | [cpython#157952](https://github.com/python/cpython/pull/157952) | HTTP stdlib | Python | `http.client` hung forever reading a 204 or 304 that carried `Transfer-Encoding: chunked`. `begin()` set `length=0` for bodiless statuses but left `self.chunked=True`, and `read()` only guarded HEAD — so no timeout, no error, just a stall. Inherited by urllib3 and requests. RFC 9112 §6.1 explicitly permits that response. ([issue #157951](https://github.com/python/cpython/issues/157951)) | **approved**, awaiting a core dev |
 | [osv-scalibr#2461](https://github.com/google/osv-scalibr/pull/2461) | dependency scanning | Go | A `pubspec.lock`, `renv.lock` or `bun.lock` containing just `null` made its extractor panic, and the panic took down the whole scan, reproduced on released osv-scanner v2.6.0 with a 5-byte file. An earlier fix (#1903) added the nil check to four other extractors and missed these three. Found by fuzzing the lockfile extractors. | open |
 | [apko#2523](https://github.com/chainguard-dev/apko/pull/2523) | container image builds | Go | apko had no fuzz targets. Added two for the APKINDEX parser, and the round-trip one failed in 65 seconds: `bufio.ScanLines` strips exactly one trailing `\r`, so a package named `0\r` is written back as `0`. That's a name change on the seam where melange writes indexes and apko reads them back. ([issue #2522](https://github.com/chainguard-dev/apko/issues/2522)) | open |
-| [actix-web#4403](https://github.com/actix/actix-web/pull/4403) | HTTP framework | Rust | The cargo-fuzz harness that found the advisory above, offered upstream: request, response and WebSocket codec targets. The response target follows the client's head-then-payload codec handoff, so a crash means the decoder broke a promise, not that the harness misused it. | open |
 | [purldb#907](https://github.com/aboutcode-org/purldb/issues/907) | package metadata | Python | Proposal: collect publisher provenance attestations for PyPI and npm packages. | open |
 | [feedparser#599](https://github.com/kurtmckee/feedparser/issues/599) | RSS parsing | Python | `parse()` is contracted never to raise — it sets `bozo` instead. Fuzzing found ~12 root-cause families that escape it on the released version. Three fixed, ten more minimized and tabled in the issue. | closed by me, not pursuing |
 

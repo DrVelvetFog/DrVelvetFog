@@ -5,10 +5,11 @@ correctness argument behind it. The [profile page](README.md) is the short versi
 
 ---
 
-I build **identity and payment infrastructure for the agentic web** — and the accountability tooling that lets a human check what an agent actually did. End-to-end, solo. Deepest on **Sui**, taking the same settlement-semantics work cross-rail to **Solana / SVM** and **EVM**.
+I build **identity and payment infrastructure for the agentic web** — and the accountability tooling that lets a human check what an agent actually did. I work solo, with Claude Code as the build engine: it writes and refactors; I review, steer, and own every commit. Deepest on **Sui**, taking the same settlement-semantics work cross-rail to **Solana / SVM** and **EVM**.
 
 **Open to contract and full-time engineering roles** → 📫 **tjagodka@gmail.com** · 🌐 [portfolio](https://tonyjagodka.com)
 
+- **[Branchmates](https://github.com/DrVelvetFog/branchmates), a free, open source Mac app.** One window for the AI coding apps you already pay for, working as a team. You watch them work and approve what they change. *MIT*
 - **33 pull requests merged into repos I don't own, across 15 organisations** — sigstore, Hugging Face, Anchore, the Zcash Foundation, the x402 standard (Linux Foundation), OpenMed, Nodle, Tessera, probityai, attohttpc, pydicom, NVIDIA, Foliant, OpenVEX, actix — including OpenMed's 2.1.0 release announcement thanking me by name
 - **Independent second implementer on someone else's standard** — took the E2 seat on [in-toto/attestation#570](https://github.com/in-toto/attestation/pull/570) and built [a validator from the spec text alone](https://github.com/DrVelvetFog/aee-e2) (Python stdlib only, agent-written and declared), publishing the raw first run *before any fix*: 236/272 → **272/272**, 61/61 on the result recompute. Found a gap in the text the author accepted and is landing as a MUST; my argument that a tooling declaration must name agent assistance is going into the tiering proposal, ITE#63. All fifteen divergences were mine — and when a reviewer showed one of my claims rested on my own clock, I withdrew it on the thread
 - **Contributor in a published IETF Internet-Draft** — [draft-morrison-consent-settlement-05](https://datatracker.ietf.org/doc/draft-morrison-consent-settlement/) adopted my composition and audit-evasion text verbatim, credited under my legal name, Antoni Jagodka
@@ -59,6 +60,7 @@ An EV that pays for its own charge, no human in the loop — the whole stack com
 - **[FairLine](https://fairline-vault.netlify.app)** — a risk-managed, multi-user liquidity vault on **DeepBook Predict**: senior/junior tranches, capacity cap, on-chain reserve floor + emergency pause, redemption-anchored NAV · *testnet, unaudited*
 - **[Gulp City](https://gulp-city.netlify.app)** — an installable 3D PWA arcade game
 - **Jamie Buddy** — a local-LLM writing assistant
+- **[Plummy](https://github.com/DrVelvetFog/plummy)**, a fully local assistant on a drawer iPhone — her face-on-the-Mac commit was selected for [XERJ](https://github.com/xerj-org/xerj)'s public Corpus Hub (~17k★) as a worked reference for coding agents
 - **Yomp** — the consumer front door for PoR: *walk to prove you're real* (Sui testnet)
 
 ---
